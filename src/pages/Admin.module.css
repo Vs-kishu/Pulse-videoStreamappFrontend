@@ -1,0 +1,70 @@
+.page { display: flex; flex-direction: column; gap: 24px; }
+
+.pageHeader h1 { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; letter-spacing: -0.03em; }
+.pageHeader p { color: var(--text3); margin-top: 4px; font-size: 0.9rem; }
+
+.summaryGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 800px) { .summaryGrid { grid-template-columns: repeat(2, 1fr); } }
+
+.summaryCard {
+  display: flex; flex-direction: column; gap: 5px; padding: 18px;
+  position: relative; overflow: hidden;
+}
+.summaryCard::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
+.sum_accent::before { background: var(--accent); }
+.sum_flagged::before { background: var(--flagged); }
+.sum_warn::before { background: var(--warn); }
+.sum_safe::before { background: var(--safe); }
+
+.sumIcon { font-size: 1.1rem; }
+.sum_accent .sumIcon { color: var(--accent); }
+.sum_flagged .sumIcon { color: var(--flagged); }
+.sum_warn .sumIcon { color: var(--warn); }
+.sum_safe .sumIcon { color: var(--safe); }
+
+.sumValue { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+.sumLabel { font-size: 0.78rem; color: var(--text3); }
+
+.filterRow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+.tableCard { padding: 0; overflow: hidden; }
+.loadingWrap { display: flex; justify-content: center; padding: 48px; }
+.emptyMsg { text-align: center; color: var(--text3); padding: 48px; }
+
+.tableWrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+.table th {
+  text-align: left; padding: 12px 16px; font-size: 0.72rem;
+  font-weight: 600; color: var(--text3); text-transform: uppercase;
+  letter-spacing: 0.05em; border-bottom: 1px solid var(--border);
+  background: var(--bg3); white-space: nowrap;
+}
+.table td {
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: var(--bg3); }
+.inactive td { opacity: 0.5; }
+
+.userCell { display: flex; align-items: center; gap: 10px; }
+.userAvatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent-glow); border: 1px solid rgba(124,109,250,0.3);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent2); font-weight: 700; font-size: 0.82rem; flex-shrink: 0;
+}
+.userName { font-weight: 600; font-size: 0.88rem; }
+.userEmail { font-size: 0.75rem; color: var(--text3); }
+.orgCell, .dateCell { color: var(--text3); font-size: 0.82rem; }
+
+.rowActions { display: flex; gap: 8px; }
+
+/* Edit modal */
+.editForm { display: flex; flex-direction: column; gap: 16px; }
+.editUserInfo { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: var(--bg3); border-radius: var(--radius-sm); }
+.editUserInfo strong { font-size: 0.95rem; }
+.editUserInfo span { font-size: 0.8rem; color: var(--text3); }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 0.82rem; font-weight: 500; color: var(--text2); }
+.editActions { display: flex; gap: 10px; margin-top: 4px; }

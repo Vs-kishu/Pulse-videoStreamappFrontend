@@ -1,0 +1,91 @@
+.shell {
+  display: flex; min-height: 100vh;
+}
+
+.sidebar {
+  width: 220px; min-height: 100vh;
+  background: var(--bg2); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  padding: 0; position: fixed; top: 0; left: 0; bottom: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.logoIcon {
+  font-size: 1.5rem; color: var(--accent);
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+.logoText {
+  font-family: var(--font-display); font-size: 1.1rem;
+  font-weight: 700; color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  flex: 1; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px;
+}
+
+.navItem {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  color: var(--text2); font-size: 0.88rem; font-weight: 500;
+  transition: all var(--transition); text-decoration: none;
+}
+.navItem:hover { color: var(--text); background: var(--bg3); }
+.navActive {
+  color: var(--accent2) !important;
+  background: var(--accent-glow) !important;
+}
+.navIcon { font-size: 1rem; opacity: 0.8; width: 18px; text-align: center; }
+
+.sidebarFooter {
+  padding: 16px 12px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.userCard {
+  flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0;
+}
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--accent-glow); border: 1px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent2); font-family: var(--font-display);
+  font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+}
+.userInfo { min-width: 0; }
+.userName {
+  font-size: 0.82rem; font-weight: 600; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.userRole {
+  font-size: 0.72rem; color: var(--text3); text-transform: capitalize;
+}
+.logoutBtn {
+  background: none; border: none; color: var(--text3);
+  font-size: 1rem; cursor: pointer; padding: 6px;
+  border-radius: var(--radius-sm); transition: all var(--transition);
+  flex-shrink: 0;
+}
+.logoutBtn:hover { color: var(--flagged); background: var(--flagged-bg); }
+
+.main {
+  flex: 1; margin-left: 220px; min-height: 100vh;
+  background: var(--bg);
+}
+.content {
+  padding: 32px 36px; max-width: 1200px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+@media (max-width: 768px) {
+  .sidebar { width: 100%; min-height: auto; position: relative; flex-direction: row; flex-wrap: wrap; }
+  .main { margin-left: 0; }
+  .content { padding: 20px 16px; }
+}

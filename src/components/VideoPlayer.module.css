@@ -1,0 +1,95 @@
+.playerWrap {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+
+.playerHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+}
+.playerTitle {
+  font-family: var(--font-display); font-size: 1rem;
+  font-weight: 600; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis;
+}
+.closeBtn {
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text2); font-size: 0.82rem; padding: 6px 12px;
+  border-radius: var(--radius-sm); cursor: pointer;
+  transition: all var(--transition); flex-shrink: 0;
+}
+.closeBtn:hover { color: var(--text); border-color: var(--border2); }
+
+.videoContainer {
+  position: relative; background: #000; aspect-ratio: 16/9;
+}
+.video { width: 100%; height: 100%; display: block; cursor: pointer; }
+
+.controls {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  padding: 24px 16px 12px;
+  opacity: 0; transition: opacity 0.2s ease;
+}
+.videoContainer:hover .controls { opacity: 1; }
+
+.progressBar {
+  height: 4px; background: rgba(255,255,255,0.2);
+  border-radius: 2px; cursor: pointer; margin-bottom: 10px;
+  position: relative;
+}
+.progressBar:hover { height: 6px; margin-bottom: 8px; }
+.progressFill {
+  height: 100%; background: var(--accent);
+  border-radius: 2px; transition: width 0.1s linear;
+}
+
+.controlRow {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.leftControls, .rightControls {
+  display: flex; align-items: center; gap: 8px;
+}
+
+.ctrlBtn {
+  background: none; border: none; color: #fff;
+  font-size: 1.1rem; cursor: pointer; padding: 4px 6px;
+  border-radius: 4px; transition: background var(--transition);
+  line-height: 1;
+}
+.ctrlBtn:hover { background: rgba(255,255,255,0.15); }
+
+.volumeSlider {
+  width: 72px; height: 3px; appearance: none;
+  background: rgba(255,255,255,0.3); border-radius: 2px; cursor: pointer;
+  border: none; padding: 0;
+}
+.volumeSlider::-webkit-slider-thumb {
+  appearance: none; width: 12px; height: 12px;
+  background: #fff; border-radius: 50%;
+}
+
+.timeDisplay { color: rgba(255,255,255,0.8); font-size: 0.78rem; }
+
+.videoMeta {
+  display: flex; gap: 24px; padding: 14px 20px;
+  border-top: 1px solid var(--border); flex-wrap: wrap;
+}
+.metaItem { display: flex; flex-direction: column; gap: 2px; }
+.metaLabel { font-size: 0.72rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; }
+.metaItem span:last-child { font-size: 0.9rem; font-weight: 500; text-transform: capitalize; }
+
+.loadingOverlay, .errorOverlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px; background: var(--bg3);
+  color: var(--text2); font-size: 0.9rem;
+}
+.errorOverlay { color: var(--flagged); }
+.loadingSpinner {
+  width: 36px; height: 36px; border: 3px solid var(--border2);
+  border-top-color: var(--accent); border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
